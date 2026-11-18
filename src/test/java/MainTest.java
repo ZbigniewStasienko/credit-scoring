@@ -1,9 +1,6 @@
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
-import uewroc.iwb.isi.Client;
-import uewroc.iwb.isi.CreditDecision;
-import uewroc.iwb.isi.FormOfEmployment;
 
 import java.util.stream.Stream;
 

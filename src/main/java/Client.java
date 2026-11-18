@@ -1,5 +1,3 @@
-package uewroc.iwb.isi;
-
 public class Client {
     int age;
     double monthlyIncome;

@@ -1,5 +1,3 @@
-package uewroc.iwb.isi;
-
 public class CreditDecision {
     double scoring;
     Decision decision;

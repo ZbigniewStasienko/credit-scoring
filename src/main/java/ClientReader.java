@@ -1,6 +1,3 @@
-import uewroc.iwb.isi.Client;
-import uewroc.iwb.isi.FormOfEmployment;
-
 import java.util.Scanner;
 
 public class ClientReader {

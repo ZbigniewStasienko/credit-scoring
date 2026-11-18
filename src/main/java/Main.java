@@ -1,6 +1,3 @@
-import uewroc.iwb.isi.Client;
-import uewroc.iwb.isi.CreditDecision;
-
 public class Main {
 
     public static void main(String[] args) {

@@ -7,8 +7,6 @@ import org.kie.api.builder.ReleaseId;
 import org.kie.api.runtime.KieContainer;
 import org.kie.api.runtime.KieSession;
 import org.kie.internal.io.ResourceFactory;
-import uewroc.iwb.isi.Client;
-import uewroc.iwb.isi.CreditDecision;
 
 public class DecisionService {
 
