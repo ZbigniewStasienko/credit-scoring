@@ -27,4 +27,5 @@ public class ClientReader {
 
         return new Client(age, monthlyIncome, formOfEmployment, numOfActiveCredits, daysOfDelayOfPayment, currentDebt);
     }
+
 }
