@@ -1,3 +1,5 @@
+package isi;
+
 public class CreditDecision {
     double scoring;
     Decision decision;

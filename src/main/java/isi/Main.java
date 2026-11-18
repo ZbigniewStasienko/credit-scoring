@@ -1,3 +1,5 @@
+package isi;
+
 public class Main {
 
     public static void main(String[] args) {
@@ -9,7 +11,7 @@ public class Main {
         System.out.println(creditDecision);
     }
 
-    static CreditDecision makeDecision(Client client) {
+    public static CreditDecision makeDecision(Client client) {
         DecisionService decisionService = new DecisionService();
         CreditDecision creditDecision = new CreditDecision();
         decisionService.decide(client, creditDecision);

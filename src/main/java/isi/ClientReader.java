@@ -1,3 +1,5 @@
+package isi;
+
 import java.util.Scanner;
 
 public class ClientReader {

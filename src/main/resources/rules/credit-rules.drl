@@ -1,13 +1,13 @@
 package rules;
 
-import Client;
-import CreditDecision;
+import isi.Client;
+import isi.CreditDecision;
 
-global CreditDecision creditDecision
+global isi.CreditDecision creditDecision
 
 rule "Suggest Credit Decision"
 when
-	Client(age > 10)
+	isi.Client(age > 10)
 then
 	creditDecision.setExplanation("Manager");
 end

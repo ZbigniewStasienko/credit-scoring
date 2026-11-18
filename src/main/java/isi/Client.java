@@ -1,3 +1,5 @@
+package isi;
+
 public class Client {
     int age;
     double monthlyIncome;
