@@ -1,0 +1,8 @@
+global CreditDecision creditDecision
+
+rule "Suggest Credit Decision"
+when
+	Client(age > 10)
+then
+	creditDecision.setExplanation("Manager");
+end
