@@ -3,20 +3,36 @@ package isi;
 public class CreditDecision {
     double scoring;
     Decision decision;
-    String explanation;
+    RuleExecutionLog ruleExecutionLog;
 
-    public String getExplanation() {
-        return explanation;
+    public Decision getDecision() {
+        return decision;
     }
 
-    public void setExplanation(String explanation) {
-        this.explanation = explanation;
+    public void setDecision(Decision decision) {
+        this.decision = decision;
+    }
+
+    public double getScoring() {
+        return scoring;
+    }
+
+    public void setScoring(double scoring) {
+        this.scoring = scoring;
+    }
+
+    public RuleExecutionLog getRuleExecutionLog() {
+        return ruleExecutionLog;
+    }
+
+    public void setRuleExecutionLog(RuleExecutionLog ruleExecutionLog) {
+        this.ruleExecutionLog = ruleExecutionLog;
     }
 
     @Override
     public String toString() {
         return "scoring=" + scoring +
                 ", decision=" + decision +
-                ", explanation=" + explanation;
+                ", explanation=" + ruleExecutionLog.toString();
     }
 }

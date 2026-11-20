@@ -2,6 +2,7 @@ package rules;
 
 import isi.Client;
 import isi.CreditDecision;
+import isi.Decision;
 
 global isi.CreditDecision creditDecision
 
@@ -9,5 +10,5 @@ rule "Suggest Credit Decision"
 when
 	isi.Client(age > 10)
 then
-	creditDecision.setExplanation("Manager");
+	creditDecision.setDecision(Decision.APPROVED);
 end
