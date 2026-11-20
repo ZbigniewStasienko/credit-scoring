@@ -5,6 +5,10 @@ public class CreditDecision {
     Decision decision;
     RuleExecutionLog ruleExecutionLog;
 
+    public CreditDecision() {
+        ruleExecutionLog = new RuleExecutionLog();
+    }
+
     public Decision getDecision() {
         return decision;
     }
@@ -25,14 +29,14 @@ public class CreditDecision {
         return ruleExecutionLog;
     }
 
-    public void setRuleExecutionLog(RuleExecutionLog ruleExecutionLog) {
-        this.ruleExecutionLog = ruleExecutionLog;
+    public void addExecutedRule(String ruleExecutionLog) {
+        this.ruleExecutionLog.addActivatedRule(ruleExecutionLog);
     }
 
     @Override
     public String toString() {
         return "scoring=" + scoring +
                 ", decision=" + decision +
-                ", explanation=" + ruleExecutionLog.toString();
+                ", activated rules=" + ruleExecutionLog.toString();
     }
 }

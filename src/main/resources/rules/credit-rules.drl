@@ -10,5 +10,6 @@ rule "Suggest Credit Decision"
 when
 	isi.Client(age > 10)
 then
+    creditDecision.addExecutedRule("Suggest Credit Decision");
 	creditDecision.setDecision(Decision.APPROVED);
 end
