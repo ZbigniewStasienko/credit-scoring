@@ -1,4 +1,8 @@
-import isi.*;
+import isi.Client;
+import isi.CreditDecision;
+import isi.Decision;
+import isi.FormOfEmployment;
+import isi.Main;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -19,7 +23,7 @@ class MainTest {
 
     @ParameterizedTest(name = "{0}")
     @MethodSource("creditDecisionCases")
-    void setsManagerExplanationOnlyForClientsOlderThanTen(Client client, Decision decisionMade) {
+    void setsManagerExplanationOnlyForClientsOlderThanTen(String testName, Client client, Decision decisionMade) {
         CreditDecision decision = Main.makeDecision(client);
 
         assertEquals(decisionMade, decision.getDecision());
