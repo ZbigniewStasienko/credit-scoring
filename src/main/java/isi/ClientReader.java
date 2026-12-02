@@ -22,10 +22,10 @@ public class ClientReader {
         System.out.println("Podaj liczbe opóźnień w spłacie: ");
         int daysOfDelayOfPayment = scanner.nextInt();
 
-        System.out.println("Podaj aktualne zadłużenie: ");
-        double currentDebt = scanner.nextDouble();
+        System.out.println("Podaj poziom zadłużenia w procentach (0–100)");
+        int debtPercent = scanner.nextInt();
 
-        return new Client(age, monthlyIncome, formOfEmployment, numOfActiveCredits, daysOfDelayOfPayment, currentDebt);
+        return new Client(age, monthlyIncome, formOfEmployment, numOfActiveCredits, daysOfDelayOfPayment, debtPercent);
     }
 
 }

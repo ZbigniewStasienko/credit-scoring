@@ -33,6 +33,12 @@ public class CreditDecision {
         this.ruleExecutionLog.addActivatedRule(ruleExecutionLog);
     }
 
+    public void addPointsAndRule(String ruleId, String reason, int points) {
+        setScoring(getScoring() + points);
+        String signedPoints = points > 0 ? "+" + points : Integer.toString(points);
+        addExecutedRule("[" + ruleId + "] " + reason + ", " + signedPoints + " pkt");
+    }
+
     @Override
     public String toString() {
         return "scoring=" + scoring +

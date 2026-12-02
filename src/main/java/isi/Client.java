@@ -7,16 +7,16 @@ public class Client {
     FormOfEmployment formOfEmployment;
     int numOfActiveCredits;
     int numOfDelayedPayments;
-    double currentDebt;
+    int debtPercent;
 
     public Client(int age, double monthlyIncome, FormOfEmployment formOfEmployment,
-                  int numOfActiveCredits, int numOfDelayedPayments, double currentDebt) {
+                  int numOfActiveCredits, int numOfDelayedPayments, int debtPercent) {
         this.age = age;
         this.monthlyIncome = monthlyIncome;
         this.formOfEmployment = formOfEmployment;
         this.numOfActiveCredits = numOfActiveCredits;
         this.numOfDelayedPayments = numOfDelayedPayments;
-        this.currentDebt = currentDebt;
+        this.debtPercent = debtPercent;
     }
 
     public int getNumOfActiveCredits() {
@@ -59,12 +59,12 @@ public class Client {
         this.numOfDelayedPayments = numOfDelayedPayments;
     }
 
-    public double getCurrentDebt() {
-        return currentDebt;
+    public int getDebtPercent() {
+        return debtPercent;
     }
 
-    public void setCurrentDebt(double currentDebt) {
-        this.currentDebt = currentDebt;
+    public void setDebtPercent(int debtPercent) {
+        this.debtPercent = debtPercent;
     }
 
 }

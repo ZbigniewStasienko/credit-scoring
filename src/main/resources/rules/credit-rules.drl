@@ -3,13 +3,209 @@ package rules;
 import isi.Client;
 import isi.CreditDecision;
 import isi.Decision;
+import isi.FormOfEmployment;
 
-global isi.CreditDecision creditDecision
+global CreditDecision creditDecision;
 
-rule "Suggest Credit Decision"
+rule "1 - wiek poniżej 18 lat"
+    salience 100
 when
-	isi.Client(age > 10)
+    $client : Client(age < 18)
 then
-    creditDecision.addExecutedRule("Suggest Credit Decision");
-	creditDecision.setDecision(Decision.APPROVED);
+    creditDecision.setDecision(Decision.REJECTED);
+    creditDecision.addExecutedRule("[1] wiek " + $client.getAge() + " lat, wymagane minimum 18 lat, veto → REJECTED");
+end
+
+rule "2 - wiek od 18 do 24 lat"
+    salience 10
+when
+    $client : Client(age >= 18, age < 25)
+then
+    creditDecision.addPointsAndRule("2", "wiek " + $client.getAge() + " lat", -2);
+end
+
+rule "3 - wiek od 25 lat"
+    salience 10
+when
+    $client : Client(age >= 25)
+then
+    creditDecision.addPointsAndRule("3", "wiek " + $client.getAge() + " lat", 2);
+end
+
+rule "4 - dochód poniżej 3000 PLN"
+    salience 10
+when
+    $client : Client(monthlyIncome < 3000)
+then
+    creditDecision.addPointsAndRule("4", "dochód " + $client.getMonthlyIncome() + " PLN", -6);
+end
+
+rule "5 - dochód od 3000 do poniżej 5000 PLN"
+    salience 10
+when
+    $client : Client(monthlyIncome >= 3000, monthlyIncome < 5000)
+then
+    creditDecision.addPointsAndRule("5", "dochód " + $client.getMonthlyIncome() + " PLN", -2);
+end
+
+rule "6 - dochód od 5000 do poniżej 8000 PLN"
+    salience 10
+when
+    $client : Client(monthlyIncome >= 5000, monthlyIncome < 8000)
+then
+    creditDecision.addPointsAndRule("6", "dochód " + $client.getMonthlyIncome() + " PLN", 3);
+end
+
+rule "7 - wysoki dochód"
+    salience 20
+    activation-group "wysoki-dochod"
+when
+    $client : Client(monthlyIncome >= 8000)
+then
+    creditDecision.addPointsAndRule("7", "dochód " + $client.getMonthlyIncome() + " PLN", 6);
+end
+
+rule "8 - wysoki dochód przy powtarzających się opóźnieniach"
+    salience 30
+    activation-group "wysoki-dochod"
+when
+    $client : Client(monthlyIncome >= 8000, numOfDelayedPayments >= 3)
+then
+    creditDecision.addPointsAndRule("8", "dochód " + $client.getMonthlyIncome()
+            + " PLN, liczba opóźnień " + $client.getNumOfDelayedPayments(), 1);
+end
+
+rule "9 - zatrudnienie UOP"
+    salience 10
+when
+    $client : Client(formOfEmployment == FormOfEmployment.UOP)
+then
+    creditDecision.addPointsAndRule("9", "forma zatrudnienia " + $client.getFormOfEmployment(), 4);
+end
+
+rule "10 - zatrudnienie UZ lub B2B"
+    salience 10
+when
+    $client : Client(formOfEmployment == FormOfEmployment.UZ || formOfEmployment == FormOfEmployment.B2B)
+then
+    creditDecision.addPointsAndRule("10", "forma zatrudnienia " + $client.getFormOfEmployment(), 2);
+end
+
+rule "11 - brak opóźnień"
+    salience 10
+when
+    $client : Client(numOfDelayedPayments == 0)
+then
+    creditDecision.addPointsAndRule("11", "liczba opóźnień " + $client.getNumOfDelayedPayments(), 5);
+end
+
+rule "12 - jedno lub dwa opóźnienia"
+    salience 10
+when
+    $client : Client(numOfDelayedPayments >= 1, numOfDelayedPayments <= 2)
+then
+    creditDecision.addPointsAndRule("12", "liczba opóźnień " + $client.getNumOfDelayedPayments(), -1);
+end
+
+rule "13 - od trzech do pięciu opóźnień"
+    salience 10
+when
+    $client : Client(numOfDelayedPayments >= 3, numOfDelayedPayments <= 5)
+then
+    creditDecision.addPointsAndRule("13", "liczba opóźnień " + $client.getNumOfDelayedPayments(), -4);
+end
+
+rule "14 - sześć lub więcej opóźnień"
+    salience 10
+when
+    $client : Client(numOfDelayedPayments >= 6)
+then
+    creditDecision.addPointsAndRule("14", "liczba opóźnień " + $client.getNumOfDelayedPayments(), -8);
+end
+
+rule "15 - zadłużenie poniżej 30 procent"
+    salience 10
+when
+    $client : Client(debtPercent < 30)
+then
+    creditDecision.addPointsAndRule("15", "zadłużenie " + $client.getDebtPercent() + "%", 0);
+end
+
+rule "16 - zadłużenie od 30 do poniżej 60 procent"
+    salience 10
+when
+    $client : Client(debtPercent >= 30, debtPercent < 60)
+then
+    creditDecision.addPointsAndRule("16", "zadłużenie " + $client.getDebtPercent() + "%", -1);
+end
+
+rule "17 - zadłużenie od 60 do poniżej 85 procent"
+    salience 10
+when
+    $client : Client(debtPercent >= 60, debtPercent < 85)
+then
+    creditDecision.addPointsAndRule("17", "zadłużenie " + $client.getDebtPercent() + "%", -3);
+end
+
+rule "18 - zadłużenie od 85 procent"
+    salience 10
+when
+    $client : Client(debtPercent >= 85)
+then
+    creditDecision.addPointsAndRule("18", "zadłużenie " + $client.getDebtPercent() + "%", -6);
+end
+
+rule "19 - brak aktywnych kredytów"
+    salience 10
+when
+    $client : Client(numOfActiveCredits == 0)
+then
+    creditDecision.addPointsAndRule("19", "liczba aktywnych kredytów " + $client.getNumOfActiveCredits(), 2);
+end
+
+rule "20 - jeden aktywny kredyt"
+    salience 10
+when
+    $client : Client(numOfActiveCredits == 1)
+then
+    creditDecision.addPointsAndRule("20", "liczba aktywnych kredytów " + $client.getNumOfActiveCredits(), -1);
+end
+
+rule "21 - dwa lub trzy aktywne kredyty"
+    salience 10
+when
+    $client : Client(numOfActiveCredits >= 2, numOfActiveCredits <= 3)
+then
+    creditDecision.addPointsAndRule("21", "liczba aktywnych kredytów " + $client.getNumOfActiveCredits(), -2);
+end
+
+rule "22 - co najmniej cztery aktywne kredyty"
+    salience 10
+when
+    $client : Client(numOfActiveCredits >= 4)
+then
+    creditDecision.addPointsAndRule("22", "liczba aktywnych kredytów " + $client.getNumOfActiveCredits(), -4);
+end
+
+rule "23 - decyzja końcowa"
+    salience -100
+when
+    $client : Client()
+then
+    double score = creditDecision.getScoring();
+    int approvalThreshold = 10;
+    String reason;
+    if (creditDecision.getDecision() == Decision.REJECTED) {
+        reason = "veto reguły nr 1 (wiek " + $client.getAge() + " lat, wymagane minimum 18 lat)";
+    } else if (score < 0) {
+        creditDecision.setDecision(Decision.REJECTED);
+        reason = "wynik poniżej 0 pkt";
+    } else if (score < approvalThreshold) {
+        creditDecision.setDecision(Decision.MANUAL_REVIEW);
+        reason = "wynik od 0 do poniżej " + approvalThreshold + " pkt";
+    } else {
+        creditDecision.setDecision(Decision.APPROVED);
+        reason = "wynik co najmniej " + approvalThreshold + " pkt";
+    }
+    creditDecision.addExecutedRule("[23] " + score + " pkt, " + reason + " → " + creditDecision.getDecision());
 end
