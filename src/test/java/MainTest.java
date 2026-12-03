@@ -49,7 +49,7 @@ class MainTest {
                 Arguments.of("Cztery opóźnienia przy dochodzie 9 000 zł/mies., 40 lat, UOP, brak kredytów, zadłużenie 20%",
                         new Client(40, 9000, UOP, 0, 4, 20),
                         MANUAL_REVIEW, 5.0, review, List.of(
-                                "{(1) [8] dochód 9000.0 PLN, liczba opóźnień 4, +1 pkt",
+                                "{[8] dochód 9000.0 PLN, liczba opóźnień 4, +1 pkt",
                                 "[3] wiek 40 lat, +2 pkt",
                                 "[9] forma zatrudnienia UOP, +4 pkt",
                                 "[19] liczba aktywnych kredytów 0, +2 pkt",
@@ -58,7 +58,7 @@ class MainTest {
                 ),
                 Arguments.of("Osoba niepełnoletnia (17 lat), UOP, dochód 9 000 zł/mies., brak kredytów i opóźnień, zadłużenie 20%",
                         new Client(17, 9000, UOP, 0, 0, 20),
-                        REJECTED, 17.0, "veto reguły nr 1 (wiek 17 lat, wymagane minimum 18 lat)", List.of("{(1) [1]")
+                        REJECTED, 17.0, "veto reguły nr 1 (wiek 17 lat, wymagane minimum 18 lat)", List.of("{[1]")
                 ),
                 Arguments.of("22 lata, UZ, dochód 2 500 zł/mies., pięć kredytów, osiem opóźnień, zadłużenie 90%",
                         new Client(22, 2500, UZ, 5, 8, 90),
@@ -195,11 +195,11 @@ class MainTest {
                 ),
                 Arguments.of("Dwa opóźnienia przy dochodzie 9 000 zł/mies., 35 lat, UOP, brak kredytów, zadłużenie 20%",
                         new Client(35, 9000, UOP, 0, 2, 20),
-                        APPROVED, 13.0, approved, List.of("{(1) [7]", "[12]")
+                        APPROVED, 13.0, approved, List.of("{[7]", "[12]")
                 ),
                 Arguments.of("Trzy opóźnienia przy dochodzie 9 000 zł/mies., 35 lat, UOP, brak kredytów, zadłużenie 20%",
                         new Client(35, 9000, UOP, 0, 3, 20),
-                        MANUAL_REVIEW, 5.0, review, List.of("{(1) [8]", "[13]")
+                        MANUAL_REVIEW, 5.0, review, List.of("{[8]", "[13]")
                 )
         );
     }
@@ -215,7 +215,7 @@ class MainTest {
         for (String entry : expectedEntries) {
             assertTrue(log.contains(entry), log);
         }
-        String finalEntry = "(7) [23] " + expectedScore + " pkt, " + expectedReason + " → " + expectedDecision + "}";
+        String finalEntry = "[23] " + expectedScore + " pkt, " + expectedReason + " → " + expectedDecision + "}";
         assertTrue(log.endsWith(finalEntry), log);
     }
 }

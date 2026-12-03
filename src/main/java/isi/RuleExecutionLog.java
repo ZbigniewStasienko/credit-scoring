@@ -17,18 +17,7 @@ public class RuleExecutionLog {
 
     @Override
     public String toString() {
-        StringBuilder out = new StringBuilder();
-
-        out.append("{");
-        for (int i = 0; i < activatedRules.size(); i++) {
-            out.append("(").append(i + 1).append(")").append(" ").append(activatedRules.get(i));
-            if (i != activatedRules.size() - 1) {
-                out.append(", ");
-            }
-        }
-        out.append("}");
-
-        return out.toString();
+        return "{" + String.join("; ", activatedRules) + "}";
     }
 
 }
