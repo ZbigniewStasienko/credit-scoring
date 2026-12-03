@@ -105,4 +105,4 @@ Test parametryzowany JUnit sprawdza decyzję, dokładną sumę punktów oraz obe
 
 ## 7. Wnioski
 
-
+Największy wpływ na ocenę zdolności kredytowej mają historia spłat oraz wysokość dochodu, natomiast forma zatrudnienia i wiek osób pełnoletnich mają znacznie mniejsze znaczenie. Poziom zadłużenia oraz liczba aktywnych kredytów mają umiarkowany wpływ na punktację, jednak ich niekorzystne wartości mogą się kumulować i znacząco obniżać końcową ocenę. Istotną cechą systemu jest skokowy charakter punktacji, przez co nawet niewielka zmiana parametru w pobliżu ustalonego progu może całkowicie zmienić decyzję kredytową. Zastosowanie mechanizmu veto pozwala na egzekwować warunki bezwzględne, niezależnie od uzyskanej punktacji, co znajduyje swoje zastosowanie w przypadków nieletnich klientów. Ostatecznie skuteczność systemu ekspertowego zależy przede wszystkim od właściwego doboru reguł, ich wag, priorytetów oraz progów decyzyjnych, których modyfikacja umożliwia zmianę polityki kredytowej bez ingerencji w kod aplikacji.
