@@ -1,4 +1,4 @@
-# Sprawozdanie z laboratorium – system ekspertowy oceny zdolności kredytowej
+# Sprawozdanie z laboratorium
 
 ## 1. Architektura systemu
 
@@ -6,7 +6,7 @@ Użytkownik wpisuje w konsoli dane jednej osoby. Program sprawdza, które reguł
 
 ```mermaid
 flowchart LR
-    subgraph app["Ocena jednego klienta"]
+    subgraph app["Archotektura systemu"]
         direction TB
         reader["Wczytanie danych<br/>ClientReader.java<br/>Zadaje pytania w konsoli."]
         prepare["Przygotowanie oceny<br/>Main.java<br/>Tworzy pusty wynik dla klienta."]
@@ -27,21 +27,20 @@ flowchart LR
     tests["Testy projektu<br/>MainTest.java<br/>JUnit sprawdza wyniki dla pięciu klientów."]
 ```
 
-Przykładowo, gdy użytkownik wpisze zadłużenie 20%, `ClientReader` zapisuje tę wartość w obiekcie `Client`. Drools dopasowuje regułę 15, która dodaje 1 pkt do wyniku i zapisuje powód w dzienniku. Po wykonaniu wszystkich reguł użytkownik widzi zarówno decyzję, jak i wkład tej reguły w ocenę.
 
 ## 2. Rola elementów systemu
 
 | Element | Rola w projekcie |
 |---|---|
 | `ClientReader`, `Client` | `ClientReader` wczytuje z konsoli wiek, dochód miesięczny, formę zatrudnienia, liczbę aktywnych kredytów, liczbę opóźnień i procent zadłużenia. Obiekt `Client` z tymi danymi jest faktem w sesji Drools. |
-| Baza wiedzy | Plik [credit-rules.drl](src/main/resources/rules/credit-rules.drl) zawiera warunki, wagi punktowe, priorytety, veto i progi decyzji. |
+| Baza wiedzy | Plik `credit-rules.drl` zawiera warunki, wagi punktowe, priorytety, veto i progi decyzji. |
 | `DecisionService`, Drools | `DecisionService` kompiluje plik DRL i tworzy kontener KIE. Dla oceny klienta tworzy sesję, wstawia fakt `Client`, udostępnia obiekt wyniku jako zmienną globalną `creditDecision` i wywołuje `fireAllRules()`. Silnik Drools dopasowuje i wykonuje reguły. |
 | `CreditDecision`, `Decision`, `RuleExecutionLog` | `CreditDecision` przechowuje sumę punktów, decyzję typu `Decision` i dziennik. Reguły punktowe zapisują w dzienniku numer reguły, dane uzasadniające jej użycie i zmianę punktacji. Reguła końcowa dopisuje wynik, powód i decyzję. |
 | `Main`, `MainTest` | `Main.main` wczytuje dane, wywołuje `Main.makeDecision(client)` i drukuje wynik z dziennikiem. Test przekazuje gotowe obiekty `Client` do tej samej metody. |
 
-## 3. Baza wiedzy – wszystkie 23 reguły
+## 3. Baza wiedzy - wszystkie 23 reguły
 
-Numery odpowiadają identyfikatorom w dzienniku wykonania. Dochód podano w złotych miesięcznie. Im wyższe `salience`, tym wcześniej Drools wykonuje dopasowaną regułę.
+Numery odpowiadają identyfikatorom w dzienniku wykonania.
 
 | Nr | Warunek | Efekt | `salience` |
 |---:|---|---|---:|
@@ -69,7 +68,6 @@ Numery odpowiadają identyfikatorom w dzienniku wykonania. Dochód podano w zło
 | 22 | Co najmniej 4 aktywne kredyty | −4 pkt | 10 |
 | 23 | Każdy fakt `Client` | Zachowuje veto albo ustala decyzję według progów z sekcji 5. Zapisuje uzasadnienie. | −100 |
 
-W początkowym szablonie projektu reguła `Suggest Credit Decision` sprawdzała `Client(age > 10)` i wpisywała tekst `Manager` do uzasadnienia. Nie przyznawała punktów. W obecnej bazie wiek wpływa na ocenę przez reguły 1–3.
 
 ## 4. Mechanizm scoringowy
 
@@ -85,11 +83,11 @@ Reguła 1 ma najwyższy priorytet. Dla osoby poniżej 18 lat ustawia `REJECTED`,
 |---|---|---|
 | Poniżej 0 pkt | `REJECTED` | Kary przeważają nad premiami. |
 | Od 0 włącznie do 10 pkt wyłącznie | `MANUAL_REVIEW` | Premie równoważą kary lub dają nadwyżkę mniejszą niż 10 pkt. Taki wniosek wymaga ręcznej oceny. |
-| Co najmniej 10 pkt | `APPROVED` | Automatyczna akceptacja wymaga łącznej przewagi co najmniej 10 pkt. Pojedyncza premia sięga najwyżej +6 pkt, więc do akceptacji potrzeba kilku korzystnych cech. |
+| Co najmniej 10 pkt | `APPROVED` | Automatyczna akceptacja wymaga łącznej przewagi co najmniej 10 pkt.  |
 
 ## 6. Wyniki dla pięciu klientów z `MainTest`
 
-Kolejność klientów odpowiada metodzie `creditDecisionCases()`. W komórkach podano dane wejściowe, a w nawiasach wpływ danej cechy na wynik.
+W komórkach podano dane wejściowe, a w nawiasach wpływ danej cechy na wynik.
 
 | Cecha | Klient 1 | Klient 2 | Klient 3 | Klient 4 | Klient 5 |
 |---|---:|---:|---:|---:|---:|
@@ -103,10 +101,8 @@ Kolejność klientów odpowiada metodzie `creditDecisionCases()`. W komórkach p
 | **Decyzja** | `REJECTED` | `APPROVED` | `MANUAL_REVIEW` | `MANUAL_REVIEW` | `REJECTED` |
 | Numery wykonanych reguł | 1, 7, 9, 11, 15, 19, 23 | 3, 6, 9, 11, 17, 20, 23 | 8, 3, 9, 13, 16, 21, 23 | 3, 5, 10, 12, 15, 19, 23 | 2, 4, 10, 14, 18, 22, 23 |
 
-Test parametryzowany JUnit sprawdza decyzję, dokładną sumę punktów oraz obecność powodu decyzji i oczekiwanych numerów reguł w dzienniku. Wszystkie pięć przypadków zakończyło się powodzeniem. [MainTest.java](src/test/java/MainTest.java)
+Test parametryzowany JUnit sprawdza decyzję, dokładną sumę punktów oraz obecność powodu decyzji i oczekiwanych numerów reguł w dzienniku. Wszystkie pięć przypadków zakończyło się powodzeniem.
 
 ## 7. Wnioski
 
-Wiedza zapisana w regułach określa zarówno siłę wpływu poszczególnych cech, jak i warunki bezwzględnej odmowy. Klient 1 uzyskał najwyższy wynik w badanej piątce (18 pkt), ale veto wieku przesądziło o odrzuceniu. U klienta 3 ograniczenie premii za wysoki dochód i osobna kara za opóźnienia doprowadziły do wyniku dokładnie na granicy ręcznej oceny (0 pkt).
 
-Wpływ zmiany reguł można wyliczyć dla tych samych danych. Gdyby w regule 8 obniżyć premię z +1 do 0 pkt, wynik klienta 3 spadłby do −1 pkt, a decyzja zmieniłaby się na `REJECTED`. Gdyby podnieść próg akceptacji w regule 23 z 10 do 11 pkt, klient 2 zachowałby swoje 10 pkt, lecz decyzja zmieniłaby się z `APPROVED` na `MANUAL_REVIEW`.
