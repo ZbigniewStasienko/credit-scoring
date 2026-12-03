@@ -28,7 +28,7 @@ class MainTest {
         return Stream.of(
                 Arguments.of("Osoba niepełnoletnia (17 lat), UOP, dochód 9 000 zł/mies., brak kredytów i opóźnień, zadłużenie 20%",
                         new Client(17, 9000, UOP, 0, 0, 20),
-                        REJECTED, 17.0, "veto reguły nr 1 (wiek 17 lat, wymagane minimum 18 lat)", List.of("[1]", "[7]", "[9]", "[11]", "[15]", "[19]", "[23]")
+                        REJECTED, 18.0, "veto reguły nr 1 (wiek 17 lat, wymagane minimum 18 lat)", List.of("[1]", "[7]", "[9]", "[11]", "[15]", "[19]", "[23]")
                 ),
                 Arguments.of("41 lat, UOP, dochód 7 300 zł/mies., jeden kredyt, brak opóźnień, zadłużenie 60%",
                         new Client(41, 7300, UOP, 1, 0, 60),
@@ -40,7 +40,7 @@ class MainTest {
                 ),
                 Arguments.of("32 lata, UZ, dochód 4 600 zł/mies., brak kredytów, jedno opóźnienie, zadłużenie 20%",
                         new Client(32, 4600, UZ, 0, 1, 20),
-                        MANUAL_REVIEW, 3.0, review, List.of("[3]", "[5]", "[10]", "[12]", "[15]", "[19]", "[23]")
+                        MANUAL_REVIEW, 4.0, review, List.of("[3]", "[5]", "[10]", "[12]", "[15]", "[19]", "[23]")
                 ),
                 Arguments.of("23 lata, B2B, dochód 2 800 zł/mies., cztery kredyty, sześć opóźnień, zadłużenie 85%",
                         new Client(23, 2800, B2B, 4, 6, 85),

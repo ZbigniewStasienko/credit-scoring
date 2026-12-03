@@ -128,7 +128,7 @@ rule "15 - zadłużenie poniżej 30 procent"
 when
     $client : Client(debtPercent < 30)
 then
-    creditDecision.addPointsAndRule("15", "zadłużenie " + $client.getDebtPercent() + "%", 0);
+    creditDecision.addPointsAndRule("15", "zadłużenie " + $client.getDebtPercent() + "%", 1);
 end
 
 rule "16 - zadłużenie od 30 do poniżej 60 procent"

@@ -4,15 +4,18 @@
 
 ```mermaid
 flowchart LR
-    A["ClientReader: dane z konsoli"] --> C["Client (fakt)"]
-    T["MainTest: dane testowe"] --> C
-    C --> M["Main.makeDecision"]
-    M --> S["DecisionService"]
-    R["credit-rules.drl (baza wiedzy)"] --> S
-    S --> K["Drools: KieSession.fireAllRules()"]
-    K --> D["CreditDecision: punkty, decyzja i dziennik reguł"]
-    D --> W["Main: wydruk wyniku"]
-    D --> J["MainTest: sprawdzenie wyniku"]
+    subgraph app["Aplikacja do oceny zdolności kredytowej"]
+        direction TB
+        A["ClientReader: dane z konsoli"] --> C["Client (fakt)"]
+        C --> M["Main.makeDecision"]
+        M --> S["DecisionService"]
+        R["credit-rules.drl (baza wiedzy)"] --> S
+        S --> K["Drools: KieSession.fireAllRules()"]
+        K --> D["CreditDecision: punkty, decyzja i dziennik reguł"]
+        D --> W["Main: wydruk wyniku"]
+    end
+
+    T["MainTest · testy JUnit"]
 ```
 
 ## 2. Rola elementów systemu
@@ -45,7 +48,7 @@ Numery odpowiadają identyfikatorom w dzienniku wykonania. Dochód podano w zło
 | 12 | 1–2 opóźnienia | −1 pkt | 10 |
 | 13 | 3–5 opóźnień | −4 pkt | 10 |
 | 14 | Co najmniej 6 opóźnień | −8 pkt | 10 |
-| 15 | Zadłużenie < 30% | 0 pkt, wpis do dziennika | 10 |
+| 15 | Zadłużenie < 30% | +1 pkt | 10 |
 | 16 | 30% ≤ zadłużenie < 60% | −1 pkt | 10 |
 | 17 | 60% ≤ zadłużenie < 85% | −3 pkt | 10 |
 | 18 | Zadłużenie ≥ 85% | −6 pkt | 10 |
@@ -84,8 +87,8 @@ Kolejność klientów odpowiada metodzie `creditDecisionCases()`. W komórkach p
 | Zatrudnienie | UOP (+4) | UOP (+4) | UOP (+4) | UZ (+2) | B2B (+2) |
 | Aktywne kredyty | 0 (+2) | 1 (−1) | 2 (−2) | 0 (+2) | 4 (−4) |
 | Opóźnienia | 0 (+5) | 0 (+5) | 3 (−4) | 1 (−1) | 6 (−8) |
-| Zadłużenie | 20% (0) | 60% (−3) | 30% (−1) | 20% (0) | 85% (−6) |
-| **Suma punktów** | **17** | **10** | **0** | **3** | **−24** |
+| Zadłużenie | 20% (+1) | 60% (−3) | 30% (−1) | 20% (+1) | 85% (−6) |
+| **Suma punktów** | **18** | **10** | **0** | **4** | **−24** |
 | **Decyzja** | `REJECTED` | `APPROVED` | `MANUAL_REVIEW` | `MANUAL_REVIEW` | `REJECTED` |
 | Numery wykonanych reguł | 1, 7, 9, 11, 15, 19, 23 | 3, 6, 9, 11, 17, 20, 23 | 8, 3, 9, 13, 16, 21, 23 | 3, 5, 10, 12, 15, 19, 23 | 2, 4, 10, 14, 18, 22, 23 |
 
@@ -93,6 +96,6 @@ Test parametryzowany JUnit sprawdza decyzję, dokładną sumę punktów oraz obe
 
 ## 7. Wnioski
 
-Wiedza zapisana w regułach określa zarówno siłę wpływu poszczególnych cech, jak i warunki bezwzględnej odmowy. Klient 1 uzyskał najwyższy wynik w badanej piątce (17 pkt), ale veto wieku przesądziło o odrzuceniu. U klienta 3 ograniczenie premii za wysoki dochód i osobna kara za opóźnienia doprowadziły do wyniku dokładnie na granicy ręcznej oceny (0 pkt).
+Wiedza zapisana w regułach określa zarówno siłę wpływu poszczególnych cech, jak i warunki bezwzględnej odmowy. Klient 1 uzyskał najwyższy wynik w badanej piątce (18 pkt), ale veto wieku przesądziło o odrzuceniu. U klienta 3 ograniczenie premii za wysoki dochód i osobna kara za opóźnienia doprowadziły do wyniku dokładnie na granicy ręcznej oceny (0 pkt).
 
 Wpływ zmiany reguł można wyliczyć dla tych samych danych. Gdyby w regule 8 obniżyć premię z +1 do 0 pkt, wynik klienta 3 spadłby do −1 pkt, a decyzja zmieniłaby się na `REJECTED`. Gdyby podnieść próg akceptacji w regule 23 z 10 do 11 pkt, klient 2 zachowałby swoje 10 pkt, lecz decyzja zmieniłaby się z `APPROVED` na `MANUAL_REVIEW`.
