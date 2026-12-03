@@ -1,5 +1,7 @@
 # Sprawozdanie z laboratorium
 
+Zbigniew Stasieńko, Jakub Panasiuk
+
 ## 1. Architektura systemu
 
 Użytkownik wpisuje w konsoli dane jednej osoby. Program sprawdza, które reguły pasują do tych danych, a następnie wyświetla sumę punktów, decyzję kredytową i jej uzasadnienie.
