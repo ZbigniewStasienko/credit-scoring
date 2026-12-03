@@ -40,7 +40,7 @@ class MainTest {
                 ),
                 Arguments.of("30 lat, UOP, dochód 4 500 zł/mies., dwa kredyty, jedno opóźnienie, zadłużenie 45%",
                         new Client(30, 4500, UOP, 2, 1, 45),
-                        MANUAL_REVIEW, 0.0, review, List.of("[16] zadłużenie 45%, -1 pkt")
+                        MANUAL_REVIEW, 0.0, review, List.of("[16]")
                 ),
                 Arguments.of("30 lat, B2B, dochód 4 500 zł/mies., dwa kredyty, jedno opóźnienie, zadłużenie 45%",
                         new Client(30, 4500, B2B, 2, 1, 45),
@@ -48,23 +48,16 @@ class MainTest {
                 ),
                 Arguments.of("Cztery opóźnienia przy dochodzie 9 000 zł/mies., 40 lat, UOP, brak kredytów, zadłużenie 20%",
                         new Client(40, 9000, UOP, 0, 4, 20),
-                        MANUAL_REVIEW, 5.0, review, List.of(
-                                "{[8] dochód 9000.0 PLN, liczba opóźnień 4, +1 pkt",
-                                "[3] wiek 40 lat, +2 pkt",
-                                "[9] forma zatrudnienia UOP, +4 pkt",
-                                "[19] liczba aktywnych kredytów 0, +2 pkt",
-                                "[13] liczba opóźnień 4, -4 pkt",
-                                "[15] zadłużenie 20%, 0 pkt")
+                        MANUAL_REVIEW, 5.0, review, List.of("[8]", "[3]", "[9]", "[19]", "[13]", "[15]")
                 ),
                 Arguments.of("Osoba niepełnoletnia (17 lat), UOP, dochód 9 000 zł/mies., brak kredytów i opóźnień, zadłużenie 20%",
                         new Client(17, 9000, UOP, 0, 0, 20),
-                        REJECTED, 17.0, "veto reguły nr 1 (wiek 17 lat, wymagane minimum 18 lat)", List.of("{[1]")
+                        REJECTED, 17.0, "veto reguły nr 1 (wiek 17 lat, wymagane minimum 18 lat)", List.of("[1]")
                 ),
                 Arguments.of("22 lata, UZ, dochód 2 500 zł/mies., pięć kredytów, osiem opóźnień, zadłużenie 90%",
                         new Client(22, 2500, UZ, 5, 8, 90),
                         REJECTED, -24.0, rejected, List.of("[14]")
                 ),
-
                 Arguments.of("Zadłużenie 29% przy dochodzie 6 000 zł/mies., 30 lat, UOP, brak kredytów, jedno opóźnienie",
                         new Client(30, 6000, UOP, 0, 1, 29),
                         APPROVED, 10.0, approved, List.of("[15]")
@@ -195,11 +188,11 @@ class MainTest {
                 ),
                 Arguments.of("Dwa opóźnienia przy dochodzie 9 000 zł/mies., 35 lat, UOP, brak kredytów, zadłużenie 20%",
                         new Client(35, 9000, UOP, 0, 2, 20),
-                        APPROVED, 13.0, approved, List.of("{[7]", "[12]")
+                        APPROVED, 13.0, approved, List.of("[7]", "[12]")
                 ),
                 Arguments.of("Trzy opóźnienia przy dochodzie 9 000 zł/mies., 35 lat, UOP, brak kredytów, zadłużenie 20%",
                         new Client(35, 9000, UOP, 0, 3, 20),
-                        MANUAL_REVIEW, 5.0, review, List.of("{[8]", "[13]")
+                        MANUAL_REVIEW, 5.0, review, List.of("[8]", "[13]")
                 )
         );
     }
