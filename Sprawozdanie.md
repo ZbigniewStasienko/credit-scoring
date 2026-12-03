@@ -2,21 +2,32 @@
 
 ## 1. Architektura systemu
 
+Użytkownik wpisuje w konsoli dane jednej osoby. Program sprawdza, które reguły pasują do tych danych, a następnie wyświetla sumę punktów, decyzję kredytową i jej uzasadnienie.
+
 ```mermaid
 flowchart LR
-    subgraph app["Aplikacja do oceny zdolności kredytowej"]
+    subgraph app["Ocena jednego klienta"]
         direction TB
-        A["ClientReader: dane z konsoli"] --> C["Client (fakt)"]
-        C --> M["Main.makeDecision"]
-        M --> S["DecisionService"]
-        R["credit-rules.drl (baza wiedzy)"] --> S
-        S --> K["Drools: KieSession.fireAllRules()"]
-        K --> D["CreditDecision: punkty, decyzja i dziennik reguł"]
-        D --> W["Main: wydruk wyniku"]
+        reader["Wczytanie danych<br/>ClientReader.java<br/>Zadaje pytania w konsoli."]
+        prepare["Przygotowanie oceny<br/>Main.java<br/>Tworzy pusty wynik dla klienta."]
+        rules["Zasady oceny<br/>credit-rules.drl<br/>Określają warunki, punkty i progi decyzji."]
+        service["Uruchomienie oceny<br/>DecisionService.java<br/>Ładuje reguły i przygotowuje silnik Drools."]
+        engine["Silnik reguł<br/>Drools<br/>Wykonuje reguły pasujące do danych klienta."]
+        result["Wynik oceny<br/>CreditDecision.java<br/>Przechowuje punkty, decyzję (Decision.java)<br/>i dziennik wykonanych reguł (RuleExecutionLog.java)."]
+        output["Prezentacja wyniku<br/>Main.java<br/>Wyświetla ocenę i uzasadnienie w konsoli."]
+
+        reader -->|"dane jednej osoby (model z pliku Client.java)"| prepare
+        prepare -->|"dane klienta i pusty wynik"| service
+        rules -->|"reguły oceny"| service
+        service -->|"udostępnia dane i wynik, uruchamia reguły"| engine
+        engine -->|"zapisuje punkty, decyzję i jej powód"| result
+        result -->|"gotowy wynik"| output
     end
 
-    T["MainTest · testy JUnit"]
+    tests["Testy projektu<br/>MainTest.java<br/>JUnit sprawdza wyniki dla pięciu klientów."]
 ```
+
+Przykładowo, gdy użytkownik wpisze zadłużenie 20%, `ClientReader` zapisuje tę wartość w obiekcie `Client`. Drools dopasowuje regułę 15, która dodaje 1 pkt do wyniku i zapisuje powód w dzienniku. Po wykonaniu wszystkich reguł użytkownik widzi zarówno decyzję, jak i wkład tej reguły w ocenę.
 
 ## 2. Rola elementów systemu
 
