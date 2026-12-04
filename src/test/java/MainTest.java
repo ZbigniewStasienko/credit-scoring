@@ -63,4 +63,5 @@ class MainTest {
             assertTrue(log.contains(entry), log);
         }
     }
+
 }
