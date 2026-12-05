@@ -2,6 +2,7 @@ import isi.Client;
 import isi.CreditDecision;
 import isi.Decision;
 import isi.Main;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -64,4 +65,13 @@ class MainTest {
         }
     }
 
+    @Test
+    void rejectsUnderageClientDespiteHighScore() {
+        Client client = new Client(16, 6000, UOP, 0, 0, 20);
+
+        CreditDecision result = Main.makeDecision(client);
+
+        assertTrue(result.getScoring() >= 10);
+        assertEquals(REJECTED, result.getDecision());
+    }
 }
